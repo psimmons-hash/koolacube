@@ -2,6 +2,7 @@
 
 import { validateAttachments } from "@/lib/enquiry-attachments";
 import { z } from "zod";
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { logActivity } from "@/lib/supabase/logging";
@@ -33,6 +34,12 @@ export async function submitEnquiry(input: EnquiryInput) {
     return { error: "Please check the form and try again." };
   }
   const d = parsed.data;
+  const fields = [d.name, d.business, d.phone, d.suburb, d.need, d.mode, d.startDate, d.duration, d.product, d.volume, d.power, ...d.access, d.message];
+  if (fields.some(value => /(?:https?\s*[:：]|www\s*[.．]|(?:^|[\s(/])(?:[a-z0-9-]+\.)+[a-z]{2,24}(?:[/:?#]|\b))/i.test(String(value || '').normalize('NFKC')))) {
+    const requestHeaders = await headers();
+    console.warn('contact_security_rejected_external_link', requestHeaders.get('x-vercel-forwarded-for') || 'unknown');
+    return { error: "Please remove website links from your enquiry and contact us directly to share project documents." };
+  }
   try { d.attachments = validateAttachments(d.attachments); }
   catch { return { error: "Invalid photos. Please select the photos again." }; }
 
