@@ -89,7 +89,7 @@ export async function renderHomePage() {
                 href={`tel:${tel}`}
                 className="inline-flex items-center gap-2 rounded border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
               >
-                <Phone className="h-4 w-4 text-orange" /> Call {settings.telephone}
+                <Phone className="h-4 w-4 text-orange" /> Call {settings.telephone} · Answered 24/7
               </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-xs uppercase tracking-wider text-white/55">
@@ -431,7 +431,7 @@ export async function renderHomePage() {
               href={`tel:${tel}`}
               className="inline-flex items-center gap-2 rounded border border-white/25 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
             >
-              <Phone className="h-4 w-4 text-orange" /> Call {settings.telephone}
+              <Phone className="h-4 w-4 text-orange" /> Call {settings.telephone} · Answered 24/7
             </a>
           </div>
         </div>
