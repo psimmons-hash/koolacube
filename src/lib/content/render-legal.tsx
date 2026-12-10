@@ -54,6 +54,15 @@ export async function renderLegalPage(path: string) {
           )}
 
           <div className="space-y-10 text-base leading-relaxed text-foreground/80">
+            {path === "/terms" && (
+              <section id="warranty" className="space-y-4">
+                <h2 className="font-display text-2xl font-bold text-foreground">Five-year workmanship guarantee</h2>
+                <p>For installation and repair work we carry out, our workmanship is guaranteed for five years from completion. If it causes a fault in that period, we will attend and fix it at no charge.</p>
+                <p>Maintenance and breakdowns on hired equipment are covered as set out in your hire agreement. Where a fault was not caused by our workmanship and is not covered by your hire or service agreement, applicable call-out and diagnostic fees apply. We will explain the rates before attendance and seek approval for chargeable repairs.</p>
+                <p>This guarantee excludes faults to the extent caused by normal commercial wear, equipment reaching the end of its reasonable service life, misuse, inadequate maintenance, external damage or changes made by others. Separate product warranties, applicable service or hire agreements and rights under Australian Consumer Law continue to apply. We will not charge you for a remedy you are entitled to receive free of charge.</p>
+                <p><a className="underline" href="https://www.hvacrgroup.com.au/terms#warranty">Full guarantee, claims and consumer rights</a></p>
+              </section>
+            )}
             {data.sections.map((section, idx) => (
               <section key={idx}>
                 {section.heading && (
