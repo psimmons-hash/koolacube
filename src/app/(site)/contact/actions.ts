@@ -149,7 +149,7 @@ async function sendNotificationAndAcknowledgement(d: Enquiry) {
         to,
         replyTo: d.email,
         attachments: d.attachments,
-        subject: `New Enquiry: ${d.mode || "Hire"} — ${d.name}`,
+        subject: `New Enquiry: ${d.mode || "Hire"} — ${d.name} ${enquiryTag(d.mode || "Hire", d.message || "")}`,
         html: internalHtml,
       }),
       resend.emails.send({
@@ -186,3 +186,12 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
+
+// Triage only. Never suppress a submission, acknowledgement or emergency alert.
+function enquiryTag(service = "", message = "") {
+  const text = String(message || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ");
+  const urgent = /emergency|breakdown|not (?:cooling|working|freezing)|urgent|losing stock|temperature alarm|stopped working/.test((service + " " + text).toLowerCase());
+  const marketing = /free (?:5|five) reviews|negative review you want removed|boost (?:your|their) google maps rating|gmb expert team|mark x media|reviewfount|business scope report|marketing head|ads library for australia|growganic|drafting and modeling costs|gsi mapping work|pure estimating llc|generate more qualified leads|boltly\.com\.au|rank your website|seo services|buy backlinks/.test(text);
+  const route = urgent ? "Urgent" : /hire/i.test(service) ? "Hire" : /installation|quote|buy|new .*build/i.test(service) ? "Estimating" : /maintenance plan/i.test(service) ? "Maintenance" : /repair|service|callback/i.test(service) ? "Service" : "Review";
+  return "[" + route + (marketing ? " · Marketing review" : "") + "] " + globalThis.crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+}
